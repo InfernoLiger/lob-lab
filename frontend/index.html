@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOB Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Live Market Microstructure Simulator</p>
+          <h1>LOB Lab</h1>
+        </div>
+        <div class="connection">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Connecting</span>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Order controls">
+        <button id="pauseBtn" class="iconButton" title="Pause or resume stream">Pause</button>
+        <button id="resetBtn" class="iconButton" title="Reset simulation">Reset</button>
+        <label>
+          Qty
+          <input id="quantityInput" type="number" min="10" step="10" value="250" />
+        </label>
+        <button id="marketBuyBtn" class="buyButton">Market Buy</button>
+        <button id="marketSellBtn" class="sellButton">Market Sell</button>
+        <label>
+          Side
+          <select id="limitSideInput">
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+          </select>
+        </label>
+        <label>
+          Limit
+          <input id="limitPriceInput" type="number" min="0.01" step="0.01" value="99.98" />
+        </label>
+        <button id="limitSubmitBtn">Send Limit</button>
+      </section>
+
+      <section class="metrics" aria-label="Market metrics">
+        <article>
+          <span>Mid</span>
+          <strong id="midMetric">--</strong>
+        </article>
+        <article>
+          <span>Spread</span>
+          <strong id="spreadMetric">--</strong>
+        </article>
+        <article>
+          <span>Microprice</span>
+          <strong id="microMetric">--</strong>
+        </article>
+        <article>
+          <span>Imbalance</span>
+          <strong id="imbalanceMetric">--</strong>
+        </article>
+        <article>
+          <span>Recent VWAP</span>
+          <strong id="vwapMetric">--</strong>
+        </article>
+      </section>
+
+      <section class="grid">
+        <section class="panel bookPanel" aria-label="Order book">
+          <div class="panelHead">
+            <h2>Depth</h2>
+            <span id="openOrders">0 open orders</span>
+          </div>
+          <div class="bookHeader">
+            <span>Price</span>
+            <span>Size</span>
+            <span>Orders</span>
+          </div>
+          <div id="asks" class="bookSide asks"></div>
+          <div class="midline">
+            <span id="bestAsk">--</span>
+            <strong id="insideSpread">--</strong>
+            <span id="bestBid">--</span>
+          </div>
+          <div id="bids" class="bookSide bids"></div>
+        </section>
+
+        <section class="panel chartPanel" aria-label="Price chart">
+          <div class="panelHead">
+            <h2>Mid Price</h2>
+            <span id="tickLabel">Tick 0</span>
+          </div>
+          <canvas id="priceCanvas" width="900" height="360"></canvas>
+          <div class="impactGrid">
+            <div>
+              <span>Buy 500 Impact</span>
+              <strong id="buyImpact">--</strong>
+            </div>
+            <div>
+              <span>Sell 500 Impact</span>
+              <strong id="sellImpact">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel tapePanel" aria-label="Trades and events">
+          <div class="panelHead">
+            <h2>Trade Tape</h2>
+            <span id="lastTrade">--</span>
+          </div>
+          <div id="tradeTape" class="tape"></div>
+          <div class="panelHead eventHead">
+            <h2>Events</h2>
+          </div>
+          <div id="events" class="events"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

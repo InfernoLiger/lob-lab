@@ -1,0 +1,14 @@
+[project]
+name = "lob-lab"
+version = "0.1.0"
+description = "A dependency-light limit order book simulator with a live WebSocket dashboard."
+requires-python = ">=3.11"
+authors = [{ name = "Guhas" }]
+dependencies = []
+
+[project.scripts]
+lob-lab = "lob_sim.ws_server:main"
+
+[tool.ruff]
+line-length = 100
+
